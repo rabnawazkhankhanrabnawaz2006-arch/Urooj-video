@@ -1,0 +1,6 @@
+{
+  "name": "Urooj Video Maker",
+  "description": "Professional Urooj Video Maker for script writing, storyboarding, scene generation, AI voiceovers, video editing, and cloud project library.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,236 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated creator profile, preferences, and local/cloud workspace storage metrics.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "email": { "type": "string", "description": "User email address." },
+        "photoUrl": { "type": "string", "description": "Profile avatar URL." },
+        "preferredLanguage": { "type": "string", "description": "Interface language code." },
+        "darkThemeEnabled": { "type": "boolean", "description": "Whether dark studio theme is enabled." },
+        "storageUsedBytes": { "type": "integer", "description": "Bytes occupied by locally rendered media." },
+        "storageQuotaBytes": { "type": "integer", "description": "Workspace storage budget in bytes." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of profile creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last update." }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "photoUrl",
+        "preferredLanguage",
+        "darkThemeEnabled",
+        "storageUsedBytes",
+        "storageQuotaBytes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VideoProject": {
+      "title": "VideoProject",
+      "description": "AI Video Studio project metadata, script, render settings, and output file references.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the project owner." },
+        "title": { "type": "string", "description": "Project title." },
+        "projectType": {
+          "type": "string",
+          "enum": ["TEXT_TO_VIDEO", "IMAGE_TO_VIDEO", "LONG_VIDEO", "SCRIPT_ONLY", "VOICE_OVER", "EDITOR_MIX"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["DRAFT", "GENERATING_SCRIPT", "GENERATING_SCENES", "RENDERING_VIDEO", "COMPLETED", "FAILED"]
+        },
+        "prompt": { "type": "string", "description": "Primary creative prompt or topic." },
+        "visualStyle": { "type": "string", "description": "Selected visual style preset." },
+        "aspectRatio": { "type": "string", "enum": ["16:9", "9:16", "1:1"] },
+        "platformPreset": { "type": "string", "enum": ["YouTube", "TikTok", "Instagram", "Custom"] },
+        "resolution": { "type": "string", "enum": ["720p", "1080p", "4K"] },
+        "targetDurationSec": { "type": "integer", "description": "Requested target duration in seconds." },
+        "renderedDurationSec": { "type": "integer", "description": "Actual rendered video duration in seconds." },
+        "characterBible": { "type": "string", "description": "Consistent character and environment visual guide." },
+        "scriptText": { "type": "string", "description": "Full generated or edited script." },
+        "voiceLanguage": { "type": "string", "description": "Voiceover language code." },
+        "voiceGender": { "type": "string", "description": "Selected voice gender option." },
+        "subtitleEnabled": { "type": "boolean", "description": "Whether burned-in subtitles are enabled." },
+        "filterName": { "type": "string", "description": "Selected cinematic color filter." },
+        "sceneCount": { "type": "integer", "description": "Total storyboard scenes." },
+        "completedScenes": { "type": "integer", "description": "Number of scenes with ready media." },
+        "progressPercent": { "type": "integer", "description": "Overall project progress percentage (0-100)." },
+        "localVideoPath": { "type": "string", "description": "Local rendered MP4 file path." },
+        "localAudioPath": { "type": "string", "description": "Local rendered audio file path." },
+        "localThumbnailPath": { "type": "string", "description": "Local thumbnail PNG/JPG path." },
+        "errorMessage": { "type": "string", "description": "Latest error message if generation failed." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp." }
+      },
+      "required": [
+        "userId",
+        "title",
+        "projectType",
+        "status",
+        "prompt",
+        "visualStyle",
+        "aspectRatio",
+        "platformPreset",
+        "resolution",
+        "targetDurationSec",
+        "renderedDurationSec",
+        "characterBible",
+        "scriptText",
+        "voiceLanguage",
+        "voiceGender",
+        "subtitleEnabled",
+        "filterName",
+        "sceneCount",
+        "completedScenes",
+        "progressPercent",
+        "localVideoPath",
+        "localAudioPath",
+        "localThumbnailPath",
+        "errorMessage",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VideoScene": {
+      "title": "VideoScene",
+      "description": "Individual storyboard scene belonging to a VideoProject.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Denormalized Firebase Auth UID of the owner." },
+        "projectId": { "type": "string", "description": "Parent project document ID." },
+        "orderIndex": { "type": "integer", "description": "Zero-based scene sequence index." },
+        "title": { "type": "string", "description": "Scene title." },
+        "visualPrompt": { "type": "string", "description": "Visual generation prompt." },
+        "narrationText": { "type": "string", "description": "Voiceover narration text." },
+        "subtitleText": { "type": "string", "description": "On-screen subtitle text." },
+        "cameraMotion": { "type": "string", "enum": ["ZOOM_IN", "ZOOM_OUT", "PAN_LEFT", "PAN_RIGHT", "KEN_BURNS", "STATIC"] },
+        "transitionType": { "type": "string", "enum": ["CROSSFADE", "FADE_BLACK", "SLIDE_LEFT", "CUT"] },
+        "durationSec": { "type": "integer", "description": "Scene clip duration in seconds." },
+        "status": { "type": "string", "enum": ["PENDING", "GENERATING", "READY", "FAILED"] },
+        "localImagePath": { "type": "string", "description": "Local scene keyframe image path." },
+        "localAudioPath": { "type": "string", "description": "Local scene narration WAV path." },
+        "errorMessage": { "type": "string", "description": "Scene generation error message." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp." }
+      },
+      "required": [
+        "userId",
+        "projectId",
+        "orderIndex",
+        "title",
+        "visualPrompt",
+        "narrationText",
+        "subtitleText",
+        "cameraMotion",
+        "transitionType",
+        "durationSec",
+        "status",
+        "localImagePath",
+        "localAudioPath",
+        "errorMessage",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GenerationHistory": {
+      "title": "GenerationHistory",
+      "description": "Audit log of AI script, image, voice, thumbnail, and MP4 export jobs.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "projectId": { "type": "string", "description": "Related project ID if applicable." },
+        "actionType": {
+          "type": "string",
+          "enum": ["SCRIPT_GEN", "SCENE_IMAGE_GEN", "VOICE_SYNTH", "THUMBNAIL_GEN", "VIDEO_EXPORT", "EDITOR_RENDER"]
+        },
+        "title": { "type": "string", "description": "Job display title." },
+        "detail": { "type": "string", "description": "Summary of generation parameters or errors." },
+        "status": { "type": "string", "enum": ["SUCCESS", "FAILED", "CANCELLED"] },
+        "outputFormat": { "type": "string", "description": "Output format label such as MP4 1080p or WAV." },
+        "durationSec": { "type": "integer", "description": "Actual media duration in seconds." },
+        "fileSizeBytes": { "type": "integer", "description": "Output file size in bytes." },
+        "localOutputPath": { "type": "string", "description": "Local output file path." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp." }
+      },
+      "required": [
+        "userId",
+        "projectId",
+        "actionType",
+        "title",
+        "detail",
+        "status",
+        "outputFormat",
+        "durationSec",
+        "fileSizeBytes",
+        "localOutputPath",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AppReleaseManifest": {
+      "title": "AppReleaseManifest",
+      "description": "Admin-published OTA APK release metadata including version, release notes, HTTPS APK URL, SHA-256 checksum, and mandatory update flags.",
+      "type": "object",
+      "properties": {
+        "versionCode": { "type": "integer", "description": "Monotonically increasing Android versionCode." },
+        "versionName": { "type": "string", "description": "Human-readable semantic version name (e.g., 1.2.0)." },
+        "minSupportedVersionCode": { "type": "integer", "description": "Minimum versionCode allowed before forcing an update." },
+        "mandatory": { "type": "boolean", "description": "Whether this update is forced for critical security fixes." },
+        "releaseNotes": { "type": "string", "description": "Markdown or plain-text release notes shown to users." },
+        "apkUrl": { "type": "string", "description": "Secure HTTPS download URL for the signed APK (e.g., GitHub Releases)." },
+        "sha256": { "type": "string", "description": "Expected 64-char hex SHA-256 digest of the signed APK." },
+        "fileSizeBytes": { "type": "integer", "description": "Expected APK file size in bytes." },
+        "githubOwnerRepo": { "type": "string", "description": "Optional GitHub owner/repo slug." },
+        "publishedByEmail": { "type": "string", "description": "Admin publisher email." },
+        "publishedAtEpochMs": { "type": "integer", "description": "Publish epoch timestamp in milliseconds." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server publish timestamp." }
+      },
+      "required": [
+        "versionCode",
+        "versionName",
+        "minSupportedVersionCode",
+        "mandatory",
+        "releaseNotes",
+        "apkUrl",
+        "sha256",
+        "fileSizeBytes",
+        "githubOwnerRepo",
+        "publishedByEmail",
+        "publishedAtEpochMs",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Creator profile and studio preferences isolated per user."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/VideoProject" },
+      "description": "User's personal library of AI video and script projects."
+    },
+    "/users/{userId}/projects/{projectId}/scenes/{sceneId}": {
+      "schema": { "$ref": "#/entities/VideoScene" },
+      "description": "Ordered storyboard scenes within a video project."
+    },
+    "/users/{userId}/history/{historyId}": {
+      "schema": { "$ref": "#/entities/GenerationHistory" },
+      "description": "Generation and export job history for the creator."
+    },
+    "/app_config/release_manifest": {
+      "schema": { "$ref": "#/entities/AppReleaseManifest" },
+      "description": "Active OTA release manifest observed in real time by all authenticated users."
+    },
+    "/app_releases/{releaseId}": {
+      "schema": { "$ref": "#/entities/AppReleaseManifest" },
+      "description": "Historical archive of published OTA app releases managed by the app admin."
+    }
+  }
+}

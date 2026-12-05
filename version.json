@@ -1,0 +1,13 @@
+{
+  "versionCode": 1,
+  "versionName": "1.0",
+  "minSupportedVersionCode": 1,
+  "mandatory": false,
+  "releaseNotes": "Initial release of AI Video Studio with Gemini scriptwriter, multi-scene storyboard generation, AI voice studio, timeline MP4 editor, and OTA App Update System.",
+  "apkUrl": "https://github.com/OWNER/REPO/releases/download/v1.0/AI-Video-Studio-v1.0.apk",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "fileSizeBytes": 0,
+  "githubOwnerRepo": "OWNER/REPO",
+  "publishedByEmail": "rabnawazkhankhanrabnawaz2006@gmail.com",
+  "publishedAtEpochMs": 0
+}
